@@ -1870,7 +1870,7 @@ class TestClassProbaPrediction:
         search = OptunaSearchCV(
             forecaster=class_proba_forecaster,
             param_distributions={
-                "estimator__C": FloatDistribution(0.01, 10.0, log=True),
+                "estimator__tol": FloatDistribution(1e-6, 1e-3, log=True),
             },
             scoring=self._brier_score(),
             sampler=default_sampler,
@@ -1891,7 +1891,7 @@ class TestClassProbaPrediction:
         search = OptunaSearchCV(
             forecaster=class_proba_forecaster,
             param_distributions={
-                "estimator__C": FloatDistribution(0.01, 10.0, log=True),
+                "estimator__tol": FloatDistribution(1e-6, 1e-3, log=True),
             },
             scoring=self._brier_score(),
             sampler=default_sampler,
@@ -1910,7 +1910,7 @@ class TestClassProbaPrediction:
         search = OptunaSearchCV(
             forecaster=class_proba_forecaster,
             param_distributions={
-                "estimator__C": FloatDistribution(0.01, 10.0, log=True),
+                "estimator__tol": FloatDistribution(1e-6, 1e-3, log=True),
             },
             scoring=self._brier_score(),
             sampler=default_sampler,
@@ -1939,7 +1939,7 @@ class TestClassProbaPrediction:
         search = OptunaSearchCV(
             forecaster=class_proba_forecaster,
             param_distributions={
-                "estimator__C": FloatDistribution(0.01, 10.0, log=True),
+                "estimator__tol": FloatDistribution(1e-6, 1e-3, log=True),
             },
             scoring=scoring,
             sampler=default_sampler,
@@ -1961,7 +1961,7 @@ class TestClassProbaPrediction:
         search = OptunaSearchCV(
             forecaster=class_proba_forecaster,
             param_distributions={
-                "estimator__C": FloatDistribution(0.01, 10.0, log=True),
+                "estimator__tol": FloatDistribution(1e-6, 1e-3, log=True),
             },
             scoring=self._brier_score(),
             sampler=default_sampler,
@@ -2016,7 +2016,7 @@ class TestClassProbaPrediction:
         search = OptunaSearchCV(
             forecaster=class_proba_forecaster,
             param_distributions={
-                "estimator__C": FloatDistribution(0.01, 10.0, log=True),
+                "estimator__tol": FloatDistribution(1e-6, 1e-3, log=True),
             },
             scoring=self._brier_score(),
             sampler=default_sampler,
@@ -2033,7 +2033,7 @@ class TestClassProbaPrediction:
         search = OptunaSearchCV(
             forecaster=class_proba_forecaster,
             param_distributions={
-                "estimator__C": FloatDistribution(0.01, 10.0, log=True),
+                "estimator__tol": FloatDistribution(1e-6, 1e-3, log=True),
             },
             scoring=self._brier_score(),
             sampler=default_sampler,
@@ -2043,8 +2043,8 @@ class TestClassProbaPrediction:
         )
         search.fit(y, forecasting_horizon=3)
 
-        best_C = search.best_params_["estimator__C"]
-        assert search.best_forecaster_.get_params()["estimator__C"] == best_C
+        best_tol = search.best_params_["estimator__tol"]
+        assert search.best_forecaster_.get_params()["estimator__tol"] == best_tol
 
     def test_class_proba_no_predict_interval(self, class_proba_forecaster, y_class_proba_factory, default_sampler):
         """Test that class proba forecaster does not expose predict_interval."""
@@ -2052,7 +2052,7 @@ class TestClassProbaPrediction:
         search = OptunaSearchCV(
             forecaster=class_proba_forecaster,
             param_distributions={
-                "estimator__C": FloatDistribution(0.01, 10.0, log=True),
+                "estimator__tol": FloatDistribution(1e-6, 1e-3, log=True),
             },
             scoring=self._brier_score(),
             sampler=default_sampler,
